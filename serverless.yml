@@ -1,0 +1,19 @@
+service: books-api
+
+provider:
+  name: aws
+  runtime: nodejs22.x
+  region: us-east-1
+  environment:
+    DB_HOST: rds-endpoint
+    DB_USER: username
+    DB_PASS: password
+    DB_NAME: database
+    DB_PORT: 3306
+
+functions:
+  app:
+    handler: handler.handler
+    timeout: 30 # prevents Lambda from killing the function early during heavy load.
+    events:
+      - httpApi: "*"
