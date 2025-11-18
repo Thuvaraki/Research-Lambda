@@ -5,14 +5,15 @@ provider:
   runtime: nodejs22.x
   region: us-east-1
   environment:
-    DB_HOST: rds-endpoint
-    DB_USER: username
-    DB_PASS: password
-    DB_NAME: database
+    DB_HOST: research.cz2kawc88ryp.ap-south-1.rds.amazonaws.com
+    DB_USER: Thuvaraki
+    DB_PASS: Thuva#1208
+    DB_NAME: BookDB
     DB_PORT: 3306
 
 functions:
   app:
+    name: Research-lambda
     handler: handler.handler
     timeout: 30 # prevents Lambda from killing the function early during heavy load.
     events:
